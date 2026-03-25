@@ -1,13 +1,13 @@
 const mongoose = require("mongoose");
 const initdata = require("./data.js");
-const listning = require("../models/listning.js");
+const listing = require("../Models/listing.js");
 
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 main().then(() => {
     console.log("connect to DB");
 }).catch(err => {
-    console.log(err);
+   console.log(__dirname);
 
 })
 
@@ -17,13 +17,10 @@ async function main() {
 
 }
 
-const initDb=async()=>{
-
-    await listning.deletemany();
-    await listning.insertmany(initdata.data);
-    console.log("Data insization");
-
-
-}
+const initDb = async () => {
+    await listing.deleteMany({});
+    await listing.insertMany(initdata.data);
+    console.log("Data initialized");
+};
 
 initDb();

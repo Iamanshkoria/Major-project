@@ -1,22 +1,21 @@
-const mongoose=require("mongoose");
-const Schema=mongoose.Schema;
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
 
-const listningSchema=new Schema({
-
-    title:
-    {
-     type:String,
-     required:True,
+const listingSchema = new Schema({
+    title: {
+        type: String,
+        required: true,
     },
-    Desc:String,
-    image:
-    {type: String,
-        set:(v)=>v===""? "https://unsplash.com/photos/a-telescope-on-a-railing-overlooking-a-body-of-water-hQD_NxnST34":v,    },
-    Price:Number,
-    location:String,
-    country:String
-
+    description: String,
+    image: {
+        filename: String,
+        url: String
+    },
+    price: Number,
+    location: String,
+    country: String
 });
 
-const listning=mongoose.model("listning",listningSchema);
-module.exports=listning;
+const Listing = mongoose.model("Listing", listingSchema);
+
+module.exports = Listing;
