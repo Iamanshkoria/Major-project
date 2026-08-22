@@ -1,22 +1,447 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Project</title>
+<% layout("layouts/boilerplate") %>
 
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<ul>
-    <li><%=listing.title%></li>
-     <li><%=listing.desc%></li>
-      <li><%=listing.image%></li>
-       <li &#8377><%=listing.price.toLocaleString("en-IN")%></li>
-        <li><%=listing.location%></li>
-         <li><%=listing.country%></li>
-</ul>
-    <script src="script.js"></script>
-</body>
-</html>
+<div class="listing-page">
 
+
+    <!-- ========================================= -->
+    <!-- HOTEL / LISTING CARD -->
+    <!-- ========================================= -->
+
+    <div class="hotel-card">
+
+
+        <!-- IMAGE -->
+
+        <div class="hotel-image-wrapper">
+
+            <img
+                src="<%= listing.image.url %>"
+                class="hotel-image"
+                alt="<%= listing.title %>"
+            >
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="hotel-info">
+
+            <h1 class="hotel-title">
+
+                <%= listing.title %>
+
+            </h1>
+
+
+            <p class="hotel-description">
+
+                <%= listing.description %>
+
+            </p>
+
+
+            <div class="hotel-location">
+
+                📍 <%= listing.location %>,
+                <%= listing.country %>
+
+            </div>
+
+
+            <div class="hotel-price">
+
+                ₹<%= listing.price.toLocaleString("en-IN") %>
+
+                <span>
+                    / night
+                </span>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="hotel-actions">
+
+
+                <!-- EDIT -->
+
+                <a
+                    href="/listing/<%= listing._id %>/edit"
+                    class="edit-button"
+                >
+
+                    ✏️ Edit
+
+                </a>
+
+
+                <!-- DELETE LISTING -->
+
+                <form
+                    method="POST"
+                    action="/listing/<%= listing._id %>?_method=DELETE"
+                    onsubmit="return confirm('Are you sure you want to delete this listing?');"
+                >
+
+                    <button
+                        type="submit"
+                        class="delete-button"
+                    >
+
+                        🗑 Delete
+
+                    </button>
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- REVIEWS SECTION -->
+    <!-- ========================================= -->
+
+    <div class="reviews-layout">
+
+
+        <!-- ===================================== -->
+        <!-- LEFT : REVIEWS -->
+        <!-- ===================================== -->
+
+        <div class="reviews-left">
+
+
+            <div class="reviews-title">
+
+                <h2>
+                    Reviews
+                </h2>
+
+
+                <span>
+
+                    <%= listing.review.length %>
+                    reviews
+
+                </span>
+
+            </div>
+
+
+
+            <!-- NO REVIEWS -->
+
+            <% if (listing.review.length === 0) { %>
+
+
+                <div class="empty-reviews">
+
+                    <div class="empty-icon">
+                        ⭐
+                    </div>
+
+
+                    <h3>
+                        No reviews yet
+                    </h3>
+
+
+                    <p>
+                        Be the first person to review this place.
+                    </p>
+
+                </div>
+
+
+            <% } else { %>
+
+
+
+                <!-- REVIEW LOOP -->
+
+                <% listing.review.forEach((review) => { %>
+
+
+                    <div class="review-card">
+
+
+                        <!-- TOP -->
+
+                        <div class="review-top">
+
+
+                            <!-- USER -->
+
+                            <div class="review-user">
+
+
+                                <div class="review-avatar">
+                                    👤
+                                </div>
+
+
+                                <div>
+
+                                    <h4>
+                                        Guest
+                                    </h4>
+
+
+                                    <p>
+
+
+                                        <% if (review.createdAt) { %>
+
+                                            <%= review.createdAt.toLocaleDateString("en-IN") %>
+
+
+                                        <% } else if (review.createAt) { %>
+
+                                            <%= review.createAt.toLocaleDateString("en-IN") %>
+
+
+                                        <% } else { %>
+
+                                            Date unavailable
+
+                                        <% } %>
+
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- RATING -->
+
+                            <div class="review-rating">
+
+                                ⭐ <%= review.rating %>/5
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- COMMENT -->
+
+                        <p class="review-comment">
+
+                            <%= review.comment %>
+
+                        </p>
+
+
+
+                        <!-- DELETE REVIEW -->
+
+                        <form
+                            method="POST"
+                            action="/listing/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                            class="review-delete-form"
+                            onsubmit="return confirm('Delete this review?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="review-delete-button"
+                            >
+
+                                Delete review
+
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                <% }) %>
+
+
+            <% } %>
+
+        </div>
+
+
+
+        <!-- ===================================== -->
+        <!-- RIGHT : REVIEW FORM -->
+        <!-- ===================================== -->
+
+        <div class="review-form-wrapper">
+
+
+            <div class="review-form-card">
+
+
+                <h2>
+                    Leave a Review
+                </h2>
+
+
+                <p class="form-subtitle">
+
+                    Share your experience with other guests.
+
+                </p>
+
+
+                <form
+                    action="/listing/<%= listing._id %>/reviews"
+                    method="POST"
+                    class="needs-validation"
+                    novalidate
+                >
+
+
+                    <!-- RATING -->
+
+                    <div class="form-group">
+
+                        <label for="rating">
+                            Rating
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="rating"
+                            name="review[rating]"
+                            min="1"
+                            max="5"
+                            class="review-input"
+                            placeholder="1 - 5"
+                            required
+                        >
+
+
+                        <div class="invalid-feedback">
+
+                            Please enter a rating between 1 and 5.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- COMMENT -->
+
+                    <div class="form-group">
+
+                        <label for="comment">
+                            Your Review
+                        </label>
+
+
+                        <textarea
+                            id="comment"
+                            name="review[comment]"
+                            rows="6"
+                            minlength="5"
+                            maxlength="500"
+                            class="review-input"
+                            placeholder="Tell us about your experience..."
+                            required
+                        ></textarea>
+
+
+                        <div class="invalid-feedback">
+
+                            Please write between 5 and 500 characters.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="submit-review-button"
+                    >
+
+                        Submit Review
+
+                    </button>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================= -->
+<!-- BOOTSTRAP CLIENT VALIDATION -->
+<!-- ========================================= -->
+
+<script>
+
+(() => {
+
+    "use strict";
+
+
+    const forms =
+        document.querySelectorAll(
+            ".needs-validation"
+        );
+
+
+    Array.from(forms).forEach((form) => {
+
+
+        form.addEventListener(
+            "submit",
+            (event) => {
+
+
+                if (!form.checkValidity()) {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                }
+
+
+                form.classList.add(
+                    "was-validated"
+                );
+
+
+            },
+            false
+        );
+
+
+    });
+
+})();
+
+</script>

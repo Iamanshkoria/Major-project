@@ -1,0 +1,578 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== FULL PAGE LAYOUT (FOOTER FIX) ===== */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+}
+
+/* Main content takes full space */
+.container, .show-container {
+    flex: 1;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    height: 5rem;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.fa-compass {
+    color: red;
+    font-size: 2rem;
+}
+
+/* ===== FOOTER (PERFECT FIX) ===== */
+.f-info {
+    background-color: #f8f9fa;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: auto;
+}
+
+.f-info-links,
+.f-info-social {
+    margin: 0.3rem 0;
+}
+
+.f-info-links a {
+    text-decoration: none;
+    color: #222;
+    margin: 0 0.5rem;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-social i {
+    font-size: 1.2rem;
+    margin: 0 0.5rem;
+}
+
+/* ===== CARDS ===== */
+.card {
+    border: none !important;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 0.6rem;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== SHOW PAGE ===== */
+.show-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.show-card {
+    width: 80%;
+    max-width: 850px;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.show-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.show-content {
+    padding: 1.5rem;
+}
+
+.desc {
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.location {
+    color: #777;
+    margin-bottom: 1rem;
+}
+
+/* ===== BUTTONS ===== */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 1.5rem;
+    border-radius: 0.6rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+    text-decoration: none;
+}
+
+.edit-btn {
+    background: #ffc107;
+    color: black;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ===== FORMS ===== */
+form {
+    max-width: 700px;
+    margin: auto;
+}
+
+.form-control {
+    border-radius: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}       
+
+
+/* =========================================
+   MAIN LISTING PAGE
+========================================= */
+
+.listing-page {
+    max-width: 1150px;
+    margin: 40px auto 80px;
+    padding: 0 20px;
+}
+
+
+/* =========================================
+   HOTEL CARD
+========================================= */
+
+.hotel-card {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+.hotel-image-wrapper {
+    height: 400px;
+}
+
+
+.hotel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.hotel-info {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.hotel-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 18px;
+}
+
+
+.hotel-description {
+    color: #555;
+    line-height: 1.7;
+}
+
+
+.hotel-location {
+    margin-top: 20px;
+    color: #555;
+}
+
+
+.hotel-price {
+    margin-top: 25px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+
+.hotel-price span {
+    font-size: 15px;
+    font-weight: 400;
+    color: #666;
+}
+
+
+/* =========================================
+   LISTING BUTTONS
+========================================= */
+
+.hotel-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+
+.edit-button,
+.delete-button {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+.edit-button {
+    background: #f2f2f2;
+    color: #222;
+}
+
+
+.delete-button {
+    background: #222;
+    color: white;
+}
+
+
+.edit-button:hover {
+    background: #e5e5e5;
+}
+
+
+.delete-button:hover {
+    background: #000;
+}
+
+
+/* =========================================
+   REVIEWS LAYOUT
+========================================= */
+
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 45px;
+    margin-top: 55px;
+    align-items: start;
+}
+
+
+/* =========================================
+   REVIEWS TITLE
+========================================= */
+
+.reviews-title {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+
+.reviews-title h2 {
+    font-size: 26px;
+    margin: 0;
+    font-weight: 600;
+}
+
+
+.reviews-title span {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   REVIEW CARD
+========================================= */
+
+.review-card {
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.review-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.review-user h4 {
+    margin: 0;
+    font-size: 15px;
+}
+
+
+.review-user p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #777;
+}
+
+
+.review-rating {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+.review-comment {
+    margin: 18px 0 0 57px;
+    color: #444;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   REVIEW DELETE
+========================================= */
+
+.review-delete-form {
+    margin-top: 12px;
+    margin-left: 57px;
+}
+
+
+.review-delete-button {
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 13px;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+
+.review-delete-button:hover {
+    color: #222;
+}
+
+
+/* =========================================
+   REVIEW FORM
+========================================= */
+
+.review-form-wrapper {
+    position: sticky;
+    top: 25px;
+}
+
+
+.review-form-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+.review-form-card h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+
+.form-subtitle {
+    margin: 8px 0 25px;
+    color: #777;
+    font-size: 14px;
+}
+
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+.review-input {
+    width: 100%;
+    border: 1px solid #bbb;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+
+.review-input:focus {
+    border-color: #222;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+
+.submit-review-button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    background: #222;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.submit-review-button:hover {
+    background: #000;
+}
+
+
+/* =========================================
+   NO REVIEWS
+========================================= */
+
+.empty-reviews {
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+}
+
+
+.empty-icon {
+    font-size: 30px;
+}
+
+
+.empty-reviews h3 {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+
+.empty-reviews p {
+    color: #777;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .hotel-card {
+        grid-template-columns: 1fr;
+    }
+
+
+    .hotel-image-wrapper {
+        height: 300px;
+    }
+
+
+    .hotel-info {
+        padding: 25px;
+    }
+
+
+    .hotel-title {
+        font-size: 26px;
+    }
+
+
+    .reviews-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+
+    .review-form-wrapper {
+        position: static;
+    }
+
+}

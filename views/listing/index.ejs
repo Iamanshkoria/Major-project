@@ -1,23 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Listings</title>
-</head>
-<body>
+<% layout("layouts/boilerplate") %>
 
-    <h3>All Listings</h3>
+<h2 class="mb-4">All Listings</h2>
 
-    <ul>
-        <% for(let listing of alllisting){ %>
-            <li>
-                <a href="/listing/<%= listing._id %>">
-                    <%= listing.title %>
-                </a>
-            </li>
-        <% } %>
-    </ul>
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
 
-</body>
-</html>
+  <% for(let listing of alllisting){ %>
+    <div class="col">
+
+      <a href="/listing/<%= listing._id %>" style="text-decoration:none; color:inherit;">
+
+        <div class="card h-100 shadow">
+
+          <img src="<%= listing.image %>" class="card-img-top">
+
+          <div class="card-body">
+            <h5><%= listing.title %></h5>
+            <p>
+              ₹<%= listing.price ? listing.price.toLocaleString("en-IN") : "No Price" %> / night
+            </p>
+          </div>
+
+        </div>
+
+      </a>
+
+    </div>
+  <% } %>
+
+</div>
